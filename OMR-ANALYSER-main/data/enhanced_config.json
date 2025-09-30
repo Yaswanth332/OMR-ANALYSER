@@ -1,0 +1,172 @@
+{
+    "_comment": "File: data/enhanced_config.json - Enhanced OMR System Configuration",
+    "_author": "Enhanced for Innomatics Research Labs OMR System",
+    "_version": "2.0.0",
+    
+    "sheet_geometry": {
+        "width": 800,
+        "height": 1000,
+        "margin": {
+            "top": 50,
+            "bottom": 50,
+            "left": 50,
+            "right": 50
+        }
+    },
+    "layout": {
+        "subjects": [
+            {
+                "name": "subject_1", 
+                "start": 1, 
+                "end": 20, 
+                "display_name": "Python Programming",
+                "color": "#3498db",
+                "description": "Basic to Advanced Python Concepts"
+            },
+            {
+                "name": "subject_2", 
+                "start": 21, 
+                "end": 40, 
+                "display_name": "Exploratory Data Analysis",
+                "color": "#e74c3c",
+                "description": "Data Insights & Visualization"
+            },
+            {
+                "name": "subject_3", 
+                "start": 41, 
+                "end": 60, 
+                "display_name": "SQL & Database Management",
+                "color": "#2ecc71",
+                "description": "Queries & Data Manipulation"
+            },
+            {
+                "name": "subject_4", 
+                "start": 61, 
+                "end": 80, 
+                "display_name": "Power BI & Visualization",
+                "color": "#f39c12",
+                "description": "Business Intelligence Tools"
+            },
+            {
+                "name": "subject_5", 
+                "start": 81, 
+                "end": 100, 
+                "display_name": "Statistics & Analytics",
+                "color": "#9b59b6",
+                "description": "Statistical Methods & Analysis"
+            }
+        ],
+        "questions_per_subject": 20,
+        "subjects_count": 5,
+        "questions_total": 100,
+        "options_per_question": 4,
+        "columns": 5
+    },
+    "bubble_grid": {
+        "column_x_offsets": [100, 250, 400, 550, 700],
+        "row_y_start": 100,
+        "row_y_step": 36,
+        "bubble_radius": 8,
+        "option_x_step": 30,
+        "detection_threshold": 0.35,
+        "confidence_threshold": 0.7,
+        "min_bubble_area": 20,
+        "max_bubble_area": 200
+    },
+    "image_processing": {
+        "resize_target": {
+            "width": 800,
+            "height": 1000
+        },
+        "blur_kernel_size": 5,
+        "canny_threshold_low": 50,
+        "canny_threshold_high": 150,
+        "contour_min_area": 1000,
+        "perspective_correction": true,
+        "rotation_correction": true,
+        "max_rotation_degrees": 15,
+        "adaptive_threshold": {
+            "max_value": 255,
+            "adaptive_method": "ADAPTIVE_THRESH_GAUSSIAN_C",
+            "threshold_type": "THRESH_BINARY_INV",
+            "block_size": 11,
+            "c": 2
+        },
+        "morphological_operations": {
+            "kernel_size": 3,
+            "iterations": 1,
+            "operation": "MORPH_CLOSE"
+        }
+    },
+    "quality_checks": {
+        "min_image_width": 400,
+        "min_image_height": 500,
+        "max_file_size_mb": 16,
+        "supported_formats": ["jpg", "jpeg", "png", "tiff", "bmp", "pdf"],
+        "brightness_threshold": {
+            "min": 50,
+            "max": 200
+        },
+        "blur_detection_threshold": 100,
+        "contrast_threshold": 30,
+        "noise_tolerance": 0.1
+    },
+    "scoring": {
+        "multi_mark_penalty": true,
+        "blank_answer_penalty": false,
+        "partial_credit": false,
+        "confidence_threshold": 0.7,
+        "error_tolerance": 0.005,
+        "accuracy_grades": {
+            "excellent": 90,
+            "good": 75,
+            "satisfactory": 60,
+            "needs_improvement": 40
+        }
+    },
+    "sets": ["A", "B", "C", "D"],
+    "database": {
+        "results_retention_days": 90,
+        "auto_cleanup": true,
+        "backup_frequency": "daily",
+        "performance_logging": true
+    },
+    "web_interface": {
+        "max_concurrent_uploads": 10,
+        "supported_cameras": true,
+        "real_time_preview": true,
+        "auto_refresh_interval": 30,
+        "batch_processing": true,
+        "analytics_dashboard": true
+    },
+    "analytics": {
+        "generate_charts": true,
+        "chart_formats": ["png", "pdf"],
+        "trend_analysis_days": 30,
+        "performance_benchmarks": {
+            "processing_time_target": 5.0,
+            "accuracy_target": 85.0,
+            "error_rate_limit": 0.5
+        }
+    },
+    "notifications": {
+        "email_alerts": false,
+        "low_accuracy_threshold": 60,
+        "processing_error_alerts": true
+    },
+    "innomatics_specific": {
+        "assessment_type": "placement_readiness",
+        "target_processing_volume": 3000,
+        "quality_standards": {
+            "error_tolerance_percent": 0.5,
+            "minimum_accuracy_percent": 99.5
+        },
+        "subjects_focus": [
+            "Data Science fundamentals",
+            "Programming proficiency", 
+            "Analytics capabilities",
+            "Visualization skills",
+            "Statistical knowledge"
+        ]
+    }
+}

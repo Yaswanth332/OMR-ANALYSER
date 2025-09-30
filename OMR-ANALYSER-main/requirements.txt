@@ -1,0 +1,121 @@
+# File: requirements_enhanced.txt
+# Enhanced requirements.txt - Complete OMR System Dependencies
+# Author: Enhanced for Innomatics Research Labs OMR System
+
+# Core image processing and computer vision
+opencv-python==4.8.1.78
+numpy==1.24.3
+Pillow==10.0.1
+scipy==1.11.2
+imutils==0.5.4
+scikit-image==0.21.0
+
+# Web framework and API
+flask==2.3.3
+werkzeug==2.3.7
+flask-cors==4.0.0
+
+# Machine learning and data analysis
+scikit-learn==1.3.0
+pandas==2.0.3
+matplotlib==3.7.2
+seaborn==0.12.2
+
+# Excel file handling
+openpyxl==3.1.2
+xlsxwriter==3.1.2
+
+# PDF processing
+PyMuPDF==1.23.3
+pdfplumber==0.9.0
+
+# Database handling
+sqlite3  # Built-in with Python
+
+# Report generation
+reportlab==4.0.4
+jinja2==3.1.2
+
+# Image quality assessment and enhancement
+imageio==2.31.3
+skimage==0.0  # Alias for scikit-image
+
+# Utilities and data handling
+python-dateutil==2.8.2
+pytz==2023.3
+uuid  # Built-in with Python
+logging  # Built-in with Python
+json  # Built-in with Python
+os  # Built-in with Python
+sys  # Built-in with Python
+math  # Built-in with Python
+collections  # Built-in with Python
+typing  # Built-in with Python
+datetime  # Built-in with Python
+
+# Performance optimization
+numba==0.58.1  # For numerical computations
+joblib==1.3.2   # For parallel processing
+
+# Quality assurance and testing
+pytest==7.4.2
+pytest-cov==4.1.0
+
+# Development and debugging
+ipython==8.15.0
+jupyter==1.0.0
+
+# Image format support
+imagecodecs==2023.8.12
+
+# Statistical analysis
+statsmodels==0.14.0
+
+# Configuration management
+pyyaml==6.0.1
+configparser  # Built-in with Python
+
+# HTTP requests (for external integrations)
+requests==2.31.0
+urllib3==2.0.4
+
+# Async support (for future scalability)
+asyncio  # Built-in with Python
+aiohttp==3.8.5
+
+# Memory optimization
+psutil==5.9.5
+
+# Progress bars and UI
+tqdm==4.66.1
+
+# Color space conversions
+colorspacious==1.1.2
+
+# Mathematical operations
+sympy==1.12
+
+# Base64 encoding/decoding
+base64  # Built-in with Python
+
+# File operations
+glob  # Built-in with Python
+shutil  # Built-in with Python
+tempfile  # Built-in with Python
+
+# Regular expressions
+re  # Built-in with Python
+
+# Threading for concurrent operations
+threading  # Built-in with Python
+multiprocessing  # Built-in with Python
+
+# Optional: Production deployment
+# gunicorn==21.2.0
+# python-dotenv==1.0.0
+# redis==4.6.0  # For caching if needed
+
+# Optional: Advanced image processing
+# dlib==19.24.2  # For advanced computer vision
+# tensorflow==2.13.0  # For ML-based classification
+# torch==2.0.1  # Alternative ML framework

@@ -1,0 +1,1117 @@
+<!-- 
+File: web_app/templates/enhanced_index.html  
+Enhanced Main Dashboard Template for OMR System
+Author: Enhanced for Innomatics Research Labs OMR System
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Enhanced OMR Evaluation System - Innomatics Research Labs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header h1 {
+            color: #4A5568;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header .subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4299E1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .upload-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            color: #2D3748;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .subject-display {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .subject-card {
+            background: linear-gradient(135deg, var(--subject-color), var(--subject-color-dark));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .subject-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subject-card p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .python-card { --subject-color: #3498db; --subject-color-dark: #2980b9; }
+        .eda-card { --subject-color: #e74c3c; --subject-color-dark: #c0392b; }
+        .sql-card { --subject-color: #2ecc71; --subject-color-dark: #27ae60; }
+        .powerbi-card { --subject-color: #f39c12; --subject-color-dark: #e67e22; }
+        .stats-card { --subject-color: #9b59b6; --subject-color-dark: #8e44ad; }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            background: #F7FAFC;
+            padding: 0.25rem;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .tab.active {
+            background: #4299E1;
+            color: white;
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #2D3748;
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px dashed transparent;
+        }
+        
+        .file-input-wrapper:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .file-input-wrapper.dragover {
+            border-color: #4299E1;
+            background: rgba(66, 153, 225, 0.1);
+            color: #4299E1;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .select-input {
+            padding: 0.75rem 1rem;
+            border: 2px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .select-input:focus {
+            outline: none;
+            border-color: #4299E1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #48BB78 0%, #38A169 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(72, 187, 120, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #718096;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #4A5568;
+        }
+        
+        /* Camera Section */
+        .camera-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .camera-preview {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        
+        #video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        #canvas {
+            display: none;
+        }
+        
+        .camera-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px dashed #4299E1;
+            border-radius: 10px;
+            pointer-events: none;
+        }
+        
+        .camera-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn-camera {
+            background: #E53E3E;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+        
+        .btn-camera:hover {
+            background: #C53030;
+            transform: scale(1.05);
+        }
+        
+        .btn-capture {
+            background: linear-gradient(135deg, #4299E1 0%, #3182CE 100%);
+        }
+        
+        .btn-capture:hover {
+            background: linear-gradient(135deg, #3182CE 0%, #2B6CB0 100%);
+        }
+        
+        /* Results Section */
+        .results-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .export-btn {
+            background: linear-gradient(135deg, #805AD5 0%, #6B46C1 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(128, 90, 213, 0.3);
+        }
+        
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .results-table th {
+            background: linear-gradient(135deg, #4A5568 0%, #2D3748 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .results-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #E2E8F0;
+            background: white;
+        }
+        
+        .results-table tr:hover td {
+            background: #F7FAFC;
+        }
+        
+        .accuracy-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .accuracy-high { background: #C6F6D5; color: #22543D; }
+        .accuracy-medium { background: #FEFCBF; color: #744210; }
+        .accuracy-low { background: #FED7D7; color: #742A2A; }
+        
+        .status-success { color: #38A169; font-weight: 600; }
+        .status-error { color: #E53E3E; font-weight: 600; }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4299E1;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .alert.show {
+            display: block;
+        }
+        
+        .alert-success {
+            background: #C6F6D5;
+            color: #22543D;
+            border: 1px solid #9AE6B4;
+        }
+        
+        .alert-error {
+            background: #FED7D7;
+            color: #742A2A;
+            border: 1px solid #FEB2B2;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                margin: 1rem auto;
+                padding: 0 0.5rem;
+            }
+            
+            .camera-controls {
+                flex-direction: column;
+            }
+            
+            .results-table {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 Enhanced OMR Evaluation System</h1>
+        <p class="subtitle">Advanced Bubble Sheet Processing - Innomatics Research Labs</p>
+    </div>
+
+    <div class="container">
+        <!-- Statistics Dashboard -->
+        <div class="dashboard">
+            <div class="stat-card">
+                <div class="stat-number" id="totalProcessed">{{ analytics.overall.total_processed or 0 }}</div>
+                <div class="stat-label">Total Processed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="successRate">{{ analytics.overall.success_rate or 0 }}%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="avgAccuracy">{{ analytics.overall.avg_accuracy or 0 }}%</div>
+                <div class="stat-label">Avg Accuracy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="recentActivity">{{ analytics.overall.total_processed or 0 }}</div>
+                <div class="stat-label">Recent (7 days)</div>
+            </div>
+        </div>
+
+        <!-- Subject Information Display -->
+        <div class="subject-display">
+            <h2 class="section-title">📚 Assessment Subjects</h2>
+            <div class="subjects-grid">
+                <div class="subject-card python-card">
+                    <h3>🐍 Python Programming</h3>
+                    <p>Questions 1-20 • Basic to Advanced Concepts</p>
+                </div>
+                <div class="subject-card eda-card">
+                    <h3>📊 Exploratory Data Analysis</h3>
+                    <p>Questions 21-40 • Data Insights & Visualization</p>
+                </div>
+                <div class="subject-card sql-card">
+                    <h3>🗄️ SQL & Database Management</h3>
+                    <p>Questions 41-60 • Queries & Data Manipulation</p>
+                </div>
+                <div class="subject-card powerbi-card">
+                    <h3>📈 Power BI & Visualization</h3>
+                    <p>Questions 61-80 • Business Intelligence</p>
+                </div>
+                <div class="subject-card stats-card">
+                    <h3>📉 Statistics & Analytics</h3>
+                    <p>Questions 81-100 • Statistical Methods</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <h2 class="section-title">📊 Process OMR Sheets</h2>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('upload')">📁 File Upload</button>
+                <button class="tab" onclick="switchTab('camera')">📷 Camera Capture</button>
+            </div>
+
+            <!-- Alerts -->
+            <div id="alert-success" class="alert alert-success">
+                <strong>Success!</strong> <span id="alert-success-message"></span>
+            </div>
+            <div id="alert-error" class="alert alert-error">
+                <strong>Error!</strong> <span id="alert-error-message"></span>
+            </div>
+
+            <!-- File Upload Tab -->
+            <div id="upload-tab" class="tab-content active">
+                <form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data" class="upload-form">
+                    <div class="form-group">
+                        <label class="form-label">Select Answer Sheet Set:</label>
+                        <select name="set_id" id="uploadSetId" class="select-input" required>
+                            <option value="">Choose a set...</option>
+                            {% for set_id in sets %}
+                            <option value="{{ set_id }}">Set {{ set_id }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="file-input-wrapper" id="fileInputWrapper">
+                            <input type="file" name="files[]" id="fileInput" class="file-input" multiple accept="image/*" required>
+                            <div id="fileInputText">
+                                📁 Click to select images or drag & drop here<br>
+                                <small>Supports JPG, PNG, PDF - Max 16MB per file</small>
+                            </div>
+                        </div>
+                        <div id="selectedFiles"></div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        🚀 Process Images
+                    </button>
+                </form>
+            </div>
+
+            <!-- Camera Capture Tab -->
+            <div id="camera-tab" class="tab-content">
+                <div class="camera-container">
+                    <div class="form-group">
+                        <label class="form-label">Select Answer Sheet Set:</label>
+                        <select id="cameraSetId" class="select-input" required>
+                            <option value="">Choose a set...</option>
+                            {% for set_id in sets %}
+                            <option value="{{ set_id }}">Set {{ set_id }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="camera-preview">
+                        <video id="video" autoplay playsinline></video>
+                        <canvas id="canvas"></canvas>
+                        <div class="camera-overlay"></div>
+                    </div>
+
+                    <div class="camera-controls">
+                        <button id="startCamera" class="btn-camera">📹 Start Camera</button>
+                        <button id="capturePhoto" class="btn-camera btn-capture" disabled>📸 Capture & Process</button>
+                        <button id="stopCamera" class="btn-camera btn-secondary" disabled>⏹️ Stop Camera</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Processing your OMR sheets... Please wait.</p>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section">
+            <div class="results-header">
+                <h2 class="section-title">📈 Processing Results</h2>
+                <div>
+                    <a href="/analytics" class="export-btn">📊 View Analytics</a>
+                    <a href="/export/excel" class="export-btn">📥 Export Excel</a>
+                    <button onclick="clearResults()" class="btn-secondary" style="margin-left: 0.5rem;">🗑️ Clear All</button>
+                </div>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>📄 Filename</th>
+                            <th>📋 Set</th>
+                            <th>🎯 Score</th>
+                            <th>📊 Accuracy</th>
+                            <th>📚 Subject Details</th>
+                            <th>⚠️ Issues</th>
+                            <th>📅 Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        {% for result in results %}
+                        <tr>
+                            <td><a href="/result/{{ result.id }}" style="color: #3498db; text-decoration: none;">{{ result.filename }}</a></td>
+                            <td><span class="badge">Set {{ result.set_id }}</span></td>
+                            <td><strong>{{ result.total_score or 0 }}/{{ result.total_questions or 100 }}</strong></td>
+                            <td>
+                                {% set accuracy = result.accuracy_percentage or 0 %}
+                                <span class="accuracy-badge {% if accuracy >= 80 %}accuracy-high{% elif accuracy >= 60 %}accuracy-medium{% else %}accuracy-low{% endif %}">
+                                    {{ "%.1f"|format(accuracy) }}%
+                                </span>
+                            </td>
+                            <td>
+                                {% if result.subject_scores %}
+                                    {% set subject_scores = result.subject_scores|from_json if result.subject_scores is string else result.subject_scores %}
+                                    <small>
+                                        {% for subject, scores in subject_scores.items() %}
+                                            {{ scores.display_name or subject }}: {{ scores.score }}/{{ scores.total }}{% if not loop.last %} | {% endif %}
+                                        {% endfor %}
+                                    </small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if result.multi_marks > 0 %}<span style="color: #e74c3c;">Multi: {{ result.multi_marks }}</span>{% endif %}
+                                {% if result.blank_answers > 0 %}<span style="color: #f39c12;">Blank: {{ result.blank_answers }}</span>{% endif %}
+                            </td>
+                            <td><small>{{ result.created_at }}</small></td>
+                            <td>
+                                {% if result.error %}
+                                <span class="status-error">Error</span>
+                                {% else %}
+                                <span class="status-success">Success</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let videoStream = null;
+        let isProcessing = false;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            setupFileUpload();
+            setupCamera();
+            loadStatistics();
+            
+            // Auto-refresh results every 30 seconds
+            setInterval(loadStatistics, 30000);
+        });
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // File upload functionality
+        function setupFileUpload() {
+            const fileInput = document.getElementById('fileInput');
+            const fileInputWrapper = document.getElementById('fileInputWrapper');
+            const fileInputText = document.getElementById('fileInputText');
+            const selectedFiles = document.getElementById('selectedFiles');
+            const uploadForm = document.getElementById('uploadForm');
+
+            // Click to select files
+            fileInputWrapper.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            // File selection change
+            fileInput.addEventListener('change', function() {
+                updateSelectedFiles();
+            });
+
+            // Drag and drop functionality
+            fileInputWrapper.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+
+            fileInputWrapper.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+            });
+
+            fileInputWrapper.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                
+                const files = Array.from(e.dataTransfer.files);
+                const imageFiles = files.filter(file => file.type.startsWith('image/'));
+                
+                if (imageFiles.length > 0) {
+                    // Create a new FileList-like object
+                    const dt = new DataTransfer();
+                    imageFiles.forEach(file => dt.items.add(file));
+                    fileInput.files = dt.files;
+                    updateSelectedFiles();
+                }
+            });
+
+            // Form submission
+            uploadForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (isProcessing) return;
+                
+                const formData = new FormData(this);
+                const files = fileInput.files;
+                
+                if (files.length === 0) {
+                    showAlert('error', 'Please select at least one image file.');
+                    return;
+                }
+                
+                if (!document.getElementById('uploadSetId').value) {
+                    showAlert('error', 'Please select an answer sheet set.');
+                    return;
+                }
+                
+                uploadFiles(formData);
+            });
+
+            function updateSelectedFiles() {
+                const files = Array.from(fileInput.files);
+                
+                if (files.length === 0) {
+                    selectedFiles.innerHTML = '';
+                    return;
+                }
+                
+                let html = '<div style="margin-top: 1rem;"><strong>Selected Files:</strong><ul style="margin: 0.5rem 0; padding-left: 1.5rem;">';
+                files.forEach(file => {
+                    const size = (file.size / 1024 / 1024).toFixed(2);
+                    html += `<li>${file.name} (${size} MB)</li>`;
+                });
+                html += '</ul></div>';
+                
+                selectedFiles.innerHTML = html;
+            }
+        }
+
+        // Camera functionality
+        function setupCamera() {
+            const video = document.getElementById('video');
+            const canvas = document.getElementById('canvas');
+            const startBtn = document.getElementById('startCamera');
+            const captureBtn = document.getElementById('capturePhoto');
+            const stopBtn = document.getElementById('stopCamera');
+
+            startBtn.addEventListener('click', startCamera);
+            captureBtn.addEventListener('click', capturePhoto);
+            stopBtn.addEventListener('click', stopCamera);
+
+            async function startCamera() {
+                try {
+                    const constraints = {
+                        video: {
+                            width: { ideal: 1280 },
+                            height: { ideal: 720 },
+                            facingMode: 'environment' // Use back camera on mobile
+                        }
+                    };
+
+                    videoStream = await navigator.mediaDevices.getUserMedia(constraints);
+                    video.srcObject = videoStream;
+
+                    startBtn.disabled = true;
+                    captureBtn.disabled = false;
+                    stopBtn.disabled = false;
+
+                    showAlert('success', 'Camera started successfully. Position your answer sheet in the frame.');
+
+                } catch (error) {
+                    console.error('Camera error:', error);
+                    showAlert('error', 'Could not access camera. Please check permissions.');
+                }
+            }
+
+            function stopCamera() {
+                if (videoStream) {
+                    videoStream.getTracks().forEach(track => track.stop());
+                    videoStream = null;
+                }
+
+                video.srcObject = null;
+                startBtn.disabled = false;
+                captureBtn.disabled = true;
+                stopBtn.disabled = true;
+
+                showAlert('success', 'Camera stopped.');
+            }
+
+            async function capturePhoto() {
+                const setId = document.getElementById('cameraSetId').value;
+                
+                if (!setId) {
+                    showAlert('error', 'Please select an answer sheet set first.');
+                    return;
+                }
+
+                if (isProcessing) return;
+
+                try {
+                    // Set canvas dimensions to match video
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+
+                    // Draw video frame to canvas
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(video, 0, 0);
+
+                    // Convert to base64
+                    const imageData = canvas.toDataURL('image/jpeg', 0.8);
+
+                    // Process the captured image
+                    await processCameraImage(imageData, setId);
+
+                } catch (error) {
+                    console.error('Capture error:', error);
+                    showAlert('error', 'Failed to capture image. Please try again.');
+                }
+            }
+        }
+
+        // Upload files function
+        async function uploadFiles(formData) {
+            setProcessing(true);
+            hideAlerts();
+
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert('success', `Successfully processed ${result.processed} files!`);
+                    document.getElementById('uploadForm').reset();
+                    document.getElementById('selectedFiles').innerHTML = '';
+                    
+                    // Show processing summary
+                    if (result.results_summary) {
+                        const summary = result.results_summary;
+                        setTimeout(() => {
+                            showAlert('success', `Batch Summary: Avg Accuracy ${summary.avg_accuracy?.toFixed(1)}%, Multi-marks: ${summary.total_multi_marks}, Blanks: ${summary.total_blanks}`);
+                        }, 2000);
+                    }
+                    
+                    // Refresh page to show new results
+                    setTimeout(() => location.reload(), 3000);
+                } else {
+                    showAlert('error', result.error || 'Upload failed');
+                }
+
+            } catch (error) {
+                console.error('Upload error:', error);
+                showAlert('error', 'Network error. Please check your connection.');
+            } finally {
+                setProcessing(false);
+            }
+        }
+
+        // Process camera image
+        async function processCameraImage(imageData, setId) {
+            setProcessing(true);
+            hideAlerts();
+
+            try {
+                const response = await fetch('/capture', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        image: imageData,
+                        set_id: setId
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const accuracy = result.result.accuracy_percentage || 0;
+                    showAlert('success', `Image processed! Accuracy: ${accuracy.toFixed(1)}%`);
+                    
+                    // Show quality warnings if any
+                    if (result.quality_warnings && result.quality_warnings.length > 0) {
+                        setTimeout(() => {
+                            showAlert('error', `Quality Warning: ${result.quality_warnings.join(', ')}`);
+                        }, 2000);
+                    }
+                    
+                    // Refresh page to show new results
+                    setTimeout(() => location.reload(), 3000);
+                } else {
+                    showAlert('error', result.error || 'Processing failed');
+                }
+
+            } catch (error) {
+                console.error('Processing error:', error);
+                showAlert('error', 'Failed to process image. Please try again.');
+            } finally {
+                setProcessing(false);
+            }
+        }
+
+        // Load statistics
+        async function loadStatistics() {
+            try {
+                const response = await fetch('/api/analytics');
+                const stats = await response.json();
+
+                if (stats.error) {
+                    console.error('Stats error:', stats.error);
+                    return;
+                }
+
+                document.getElementById('totalProcessed').textContent = stats.overall.total_processed || 0;
+                document.getElementById('successRate').textContent = `${stats.overall.success_rate || 0}%`;
+                document.getElementById('avgAccuracy').textContent = `${stats.overall.avg_accuracy || 0}%`;
+                document.getElementById('recentActivity').textContent = stats.overall.total_processed || 0;
+
+            } catch (error) {
+                console.error('Failed to load statistics:', error);
+            }
+        }
+
+        // Clear all results
+        async function clearResults() {
+            if (!confirm('Are you sure you want to clear all results? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/clear_results', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert('success', 'All results cleared successfully.');
+                    setTimeout(() => location.reload(), 2000);
+                } else {
+                    showAlert('error', result.error || 'Failed to clear results');
+                }
+
+            } catch (error) {
+                console.error('Clear results error:', error);
+                showAlert('error', 'Network error while clearing results.');
+            }
+        }
+
+        // Utility functions
+        function setProcessing(processing) {
+            isProcessing = processing;
+            const loading = document.getElementById('loading');
+            
+            if (processing) {
+                loading.classList.add('show');
+                // Disable form inputs
+                document.querySelectorAll('button, input, select').forEach(el => {
+                    if (!el.classList.contains('btn-secondary')) {
+                        el.disabled = true;
+                    }
+                });
+            } else {
+                loading.classList.remove('show');
+                // Re-enable form inputs
+                document.querySelectorAll('button, input, select').forEach(el => {
+                    el.disabled = false;
+                });
+                
+                // Re-disable camera buttons based on state
+                const startBtn = document.getElementById('startCamera');
+                const captureBtn = document.getElementById('capturePhoto');
+                const stopBtn = document.getElementById('stopCamera');
+                
+                if (!videoStream) {
+                    startBtn.disabled = false;
+                    captureBtn.disabled = true;
+                    stopBtn.disabled = true;
+                } else {
+                    startBtn.disabled = true;
+                    captureBtn.disabled = false;
+                    stopBtn.disabled = false;
+                }
+            }
+        }
+
+        function showAlert(type, message) {
+            hideAlerts();
+            
+            const alert = document.getElementById(`alert-${type}`);
+            const messageEl = document.getElementById(`alert-${type}-message`);
+            
+            if (alert && messageEl) {
+                messageEl.textContent = message;
+                alert.classList.add('show');
+                
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    alert.classList.remove('show');
+                }, 5000);
+            }
+        }
+
+        function hideAlerts() {
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.classList.remove('show');
+            });
+        }
+
+        // Handle page unload to stop camera
+        window.addEventListener('beforeunload', function() {
+            if (videoStream) {
+                videoStream.getTracks().forEach(track => track.stop());
+            }
+        });
+
+        // Add Jinja2 filter for JSON parsing
+        function parseJSON(str) {
+            try {
+                return typeof str === 'string' ? JSON.parse(str) : str;
+            } catch (e) {
+                return {};
+            }
+        }
+    </script>
+</body>
+</html>
